@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Show de Bola | Escolinha de Futebol</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+
+<body>
+  <header class="topo" id="inicio">
+    <nav class="menu">
+      <div class="logo">
+        <img src="img/logo-emoji.png" alt="Logo Show de Bola">
+        <strong>Show de Bola</strong>
+      </div>
+
+      <div class="links">
+        <button onclick="mostrarInicio()">Início</button>
+        <button onclick="mostrarSecao('cadastro')">Cadastro</button>
+        <button onclick="mostrarSecao('chamada')">Chamada</button>
+        <button onclick="mostrarSecao('alunos')">Alunos</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-texto">
+        <p class="tag">Escolinha de Futebol</p>
+        <h1>Formando atletas com disciplina, alegria e paixão pelo futebol.</h1>
+        <p class="descricao">
+          Sistema Para Melhor Controle da Escolinha Show de Bola.
+        </p>
+
+        <div class="botoes-hero">
+          <button class="btn-principal" onclick="mostrarSecao('cadastro')">Cadastrar aluno</button>
+          <button class="btn-claro" onclick="mostrarSecao('chamada')">Fazer chamada</button>
+          <button class="btn-claro" onclick="mostrarSecao('alunos')">Alunos cadastrados</button>
+        </div>
+      </div>
+
+      <div class="card-destaque">
+        <img class="logo-card" src="img/logo-emoji.png" alt="Logo Show de Bola">
+        <h2>Show de Bola</h2>
+        <p>Controle de presenças, faltas e dados dos atletas em um só lugar.</p>
+      </div>
+    </section>
+  </header>
+
+  <main id="areaSistema">
+    <section class="cards-info">
+      <div class="info">
+        <h3 id="totalAlunos">0</h3>
+        <p>Alunos cadastrados</p>
+      </div>
+
+      <div class="info">
+        <h3 id="presentesHoje">0</h3>
+        <p>Presentes na chamada</p>
+      </div>
+
+      <div class="info">
+        <h3 id="faltasHoje">0</h3>
+        <p>Faltas na chamada</p>
+      </div>
+    </section>
+
+    <section id="cadastro" class="secao">
+      <div class="cabecalho-secao">
+        <p class="tag">Cadastro</p>
+        <h2>Cadastrar novo aluno</h2>
+      </div>
+
+      <form id="formAluno" class="formulario">
+        <div class="campo">
+          <label for="nome">Nome do aluno</label>
+          <input 
+            type="text" 
+            id="nome" 
+            placeholder="Ex: João Pedro" 
+            required 
+          />
+        </div>
+
+        <div class="campo">
+          <label for="rgAluno">RG do Aluno</label>
+          <input 
+            type="text" 
+            id="rgAluno" 
+            placeholder="Ex: 12.345.678-9" 
+            maxlength="12"
+            inputmode="numeric"
+            required 
+          />
+        </div>
+
+        <div class="campo">
+          <label for="susAluno">Cartão SUS do Aluno</label>
+          <input 
+            type="text" 
+            id="susAluno" 
+            placeholder="Ex: 000 0000 0000 0000" 
+            maxlength="18"
+            inputmode="numeric"
+            required 
+          />
+        </div>
+
+        <div class="campo">
+          <label for="idade">Idade</label>
+          <input 
+            type="number" 
+            id="idade" 
+            placeholder="Ex: 12" 
+            min="4" 
+            max="20" 
+            required 
+          />
+        </div>
+
+        <div class="campo">
+          <label for="responsavel">Responsável</label>
+          <input 
+            type="text" 
+            id="responsavel" 
+            placeholder="Nome do responsável" 
+            required 
+          />
+        </div>
+
+        <div class="campo">
+          <label for="rgResponsavel">RG do Responsável</label>
+          <input 
+            type="text" 
+            id="rgResponsavel" 
+            placeholder="Ex: 12.345.678-9" 
+            maxlength="12"
+            inputmode="numeric"
+            required 
+          />
+        </div>
+
+        <div class="campo">
+          <label for="telefone">Telefone</label>
+          <input 
+            type="tel" 
+            id="telefone" 
+            placeholder="(00) 00000-0000" 
+            maxlength="15"
+            inputmode="numeric"
+            required 
+          />
+        </div>
+
+        <div class="campo">
+          <label for="turma">Turma</label>
+          <select id="turma" required>
+            <option value="">Selecione</option>
+            <option value="Sub-7">Sub-7</option>
+            <option value="Sub-9">Sub-9</option>
+            <option value="Sub-11">Sub-11</option>
+            <option value="Sub-13">Sub-13</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="posicao">Posição</label>
+          <select id="posicao" required>
+            <option value="">Selecione</option>
+            <option value="Goleiro">Goleiro</option>
+            <option value="Fixo">Fixo</option>
+            <option value="Pivô">Pivô</option>
+            <option value="Ala-direita">Ala-direita</option>
+            <option value="Ala-esquerda">Ala-esquerda</option>
+          </select>
+        </div>
+
+        <button class="btn-form" type="submit">Salvar aluno</button>
+      </form>
+    </section>
+
+    <section id="chamada" class="secao">
+      <div class="cabecalho-secao">
+        <p class="tag">Chamada</p>
+        <h2>Fazer chamada do treino</h2>
+      </div>
+
+      <div class="filtros">
+        <div class="campo pequeno">
+          <label for="dataChamada">Data do treino</label>
+          <input type="date" id="dataChamada" />
+        </div>
+
+        <div class="campo pequeno">
+          <label for="filtroTurma">Filtrar por turma</label>
+          <select id="filtroTurma">
+            <option value="Todas">Todas</option>
+            <option value="Sub-7">Sub-7</option>
+            <option value="Sub-9">Sub-9</option>
+            <option value="Sub-11">Sub-11</option>
+            <option value="Sub-13">Sub-13</option>
+          </select>
+        </div>
+
+        <button class="btn-secundario" id="salvarChamada">Salvar chamada</button>
+        <button class="btn-exportar" id="exportarChamada">Exportar CSV</button>
+      </div>
+
+      <div id="listaChamada" class="lista-chamada"></div>
+    </section>
+
+    <section id="alunos" class="secao">
+      <div class="cabecalho-secao">
+        <p class="tag">Alunos</p>
+        <h2>Lista de cadastrados</h2>
+      </div>
+
+      <div id="listaAlunos" class="lista-alunos"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Show de Bola - Escolinha de Futebol</p>
+  </footer>
+
+  <script type="module" src="JS/script.js"></script>
+</body>
+</html>
